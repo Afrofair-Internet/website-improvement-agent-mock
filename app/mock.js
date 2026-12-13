@@ -3,9 +3,9 @@
   const PAGE = {
     dashboard: 'dashboard.html', seo: 'seo.html', ai: 'ai_visibility.html', competitor: 'competitor.html',
     heatmap: 'heatmap.html', recs: 'recommendations.html', effect: 'effect_measurement.html',
-    report: 'monthly_report.html', onboarding: 'onboarding.html', integrations: 'integrations.html',
+    report: 'monthly_report.html', onboarding: 'onboarding.html', keywords: 'keywords.html',
+    agents: 'agents.html', integrations: 'integrations.html',
   };
-  const KEYS = Object.keys(PAGE);
   const STATE_KEY = 'wia-mock-state';
   const load = () => { try { return JSON.parse(localStorage.getItem(STATE_KEY)) || {}; } catch { return {}; } };
   const save = s => { try { localStorage.setItem(STATE_KEY, JSON.stringify(s)); } catch { /* 保存できなくても表示は続ける */ } };
@@ -13,7 +13,7 @@
   const $ = (q, el = document) => el.querySelector(q);
   const $$ = (q, el = document) => [...el.querySelectorAll(q)];
 
-  // ---- PCの狭い窓では画面を縮める（スマホは viewport width=1440 で端末が縮める）（デザインは 1440×900 固定） ----
+  // ---- PCの狭い窓では画面を縮める（デザインは 1440×900 固定。スマホは viewport width=1440 で端末が縮める） ----
   const fit = () => { document.querySelector('.app').style.zoom = Math.min(1, window.innerWidth / 1440); };
   fit(); window.addEventListener('resize', fit);
   document.title = `${document.body.dataset.title}｜Webサイト改善エージェント モック`;
@@ -30,7 +30,10 @@
   const todo = (el, msg) => { if (el) { el.classList.add('mk-link'); el.addEventListener('click', () => toast(msg)); } };
 
   // ---- サイドバー ----
-  $$('.side .nav a').forEach((a, i) => { a.href = PAGE[KEYS[i]]; });
+  $$('.side .nav a').forEach(a => {
+    if (PAGE[a.dataset.k]) a.href = PAGE[a.dataset.k];
+    else todo(a, 'CMS本体の既存画面です（このモックの対象外）');
+  });
   link($('.side .brand'), 'dashboard.html');
 
   // ---- モックであることの帯 ----
@@ -45,7 +48,7 @@
   $$('.chip').forEach(c => {
     const sibs = $$(':scope > .chip', c.parentElement);
     if (sibs.length < 2 || !sibs.some(s => s.classList.contains('on'))) return;
-    if (/^(期間|並び順|比較)/.test(c.textContent)) return;
+    if (/^(期間|並び順|比較|観測量|次の見直し|対象)/.test(c.textContent)) return;
     c.classList.add('mk-link');
     c.addEventListener('click', () => { sibs.forEach(s => s.classList.toggle('on', s === c)); c.dispatchEvent(new CustomEvent('mk-pick', { bubbles: true })); });
   });
@@ -157,6 +160,91 @@
 
   page['integrations.html'] = () => {
     $$('.btn').forEach(b => todo(b, b.textContent.includes('接続') ? '接続画面は外部サービス側の認可画面に移ります（モックでは開きません）' : 'モックのため設定画面は開きません'));
+  };
+
+  page['keywords.html'] = () => {
+    const LIMIT = { kw: 30, q: 50, c: 5 };
+    const ID = { kw: 'nKw', q: 'nQ', c: 'nC' };
+    const count = { kw: 28, q: 46, c: 5 };
+    let manual = 9;
+    const refresh = () => {
+      for (const k in ID) $('#' + ID[k]).textContent = count[k];
+      $('#nMan').textContent = manual;
+      $('#mKw').textContent = count.kw;
+      $('#barKw').style.width = Math.min(100, count.kw / LIMIT.kw * 100) + '%';
+    };
+    document.addEventListener('mk-pick', e => {
+      const t = e.target.dataset.tab; if (!t) return;
+      $$('.pane').forEach(p => { p.hidden = p.dataset.pane !== t; });
+    });
+    const remove = (tr, k) => { tr.remove(); count[k]--; refresh(); toast('外しました。過去のデータは残ります（モック）'); };
+    const bindRemove = (tr, k) => { const x = $('.x', tr); if (x) { x.classList.add('mk-link'); x.addEventListener('click', () => remove(tr, k)); } };
+    const TABLE = { kw: '#kwT', q: '#qT', c: '#cT' };
+    for (const k in TABLE) $$('tr', $(TABLE[k])).slice(1).forEach(tr => bindRemove(tr, k));
+    const addRow = (k, text, src) => {
+      if (count[k] >= LIMIT[k]) { toast(`観測量「標準」の上限（${LIMIT[k]}）に達しています。外すか、担当者に「多め」への変更をご相談ください`); return false; }
+      const tag = src === 'ai' ? '<span class="tag t-blue">AI候補</span>' : '<span class="tag t-violet">手動</span>';
+      const cells = {
+        kw: `<td><b></b></td><td>${tag}</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td><span class="tag t-gray">次回から観測</span></td><td><span class="x">外す</span></td>`,
+        q: `<td><b></b></td><td>比較検討</td><td>${tag}</td><td class="n">—</td><td><span class="x">外す</span></td>`,
+        c: `<td><b></b></td><td>—</td><td>検索上</td><td>${tag}</td><td><span class="x">外す</span></td>`,
+      }[k];
+      const tr = document.createElement('tr'); tr.innerHTML = cells; $('b', tr).textContent = text;
+      $(TABLE[k]).rows[0].after(tr); bindRemove(tr, k);
+      count[k]++; if (src !== 'ai') manual++; refresh();
+      return true;
+    };
+    const IN = { kw: ['#kwIn', '#kwAdd'], q: ['#qIn', '#qAdd'], c: ['#cIn', '#cAdd'] };
+    for (const k in IN) {
+      const [inp, btn] = IN[k].map(q => $(q));
+      const add = () => {
+        const v = inp.value.trim();
+        if (!v) { toast('入力してください'); inp.focus(); return; }
+        if (addRow(k, v, 'manual')) { inp.value = ''; toast(`「${v}」を追加しました。次回の調査から観測します（モック）`); }
+      };
+      btn.classList.add('mk-link'); btn.addEventListener('click', add);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) add(); });
+    }
+    $$('#cands .cand').forEach(c => {
+      const name = $('b', c).textContent;
+      const pick = $('[data-pick]', c), skip = $('[data-skip]', c);
+      [pick, skip].forEach(b => b.classList.add('mk-link'));
+      pick.addEventListener('click', () => { if (addRow('kw', name, 'ai')) { c.remove(); toast(`「${name}」を採用しました（モック）`); } });
+      skip.addEventListener('click', () => { c.remove(); toast('見送りました。理由はナレッジに残り、同じ候補は出しません（モック）'); });
+    });
+  };
+
+  page['agents.html'] = () => {
+    const log = $('#log');
+    const addLog = text => {
+      const d = new Date(), p = n => String(n).padStart(2, '0');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${d.getMonth() + 1}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}</td><td></td><td>担当者</td>`;
+      tr.children[1].textContent = text; log.rows[0].after(tr);
+    };
+    const run = (btn, name, after) => {
+      const tag = btn.closest('tr')?.querySelector('td:nth-child(5) .tag');
+      const prev = tag && [tag.className, tag.textContent];
+      if (tag) { tag.className = 'tag t-amber'; tag.textContent = '実行中…'; }
+      btn.classList.add('mk-done');
+      setTimeout(() => {
+        if (tag) { tag.className = prev[0]; tag.textContent = prev[1]; btn.closest('tr').children[3].textContent = 'たった今'; }
+        btn.classList.remove('mk-done'); addLog(name); toast(`${name}：完了しました（モック）`); after?.();
+      }, 1400);
+    };
+    $$('#parts .btn').forEach(b => {
+      const name = $('b', b.closest('tr')).textContent;
+      b.classList.add('mk-link'); b.addEventListener('click', () => run(b, name));
+    });
+    $$('[data-run]').forEach(b => {
+      const name = b.dataset.run;
+      b.classList.add('mk-link');
+      if (name === 'このページだけ再分析') {
+        b.addEventListener('click', () => modal('どのページを再分析しますか？',
+          '<p>SEO・UX/CRO 分析 → 統合 → 品質検査 を、選んだページだけで実行します。費用は部品ごとに記録され、月の上限を超えると止まります。</p><select><option>/ （トップページ）</option><option>/p/titanium/ （チタン加工の事例）</option><option>/company/ （会社概要）</option><option>/faq/ （よくある質問）</option></select>',
+          '実行する', m => { const pg = $('select', m).value.split(' ')[0]; run(b, `このページだけ再分析（${pg}）`); }));
+      } else b.addEventListener('click', () => run(b, name));
+    });
   };
 
   page[file]?.();

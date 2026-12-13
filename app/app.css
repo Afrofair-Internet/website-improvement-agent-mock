@@ -14,8 +14,11 @@ body{font-family:"Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;color:var(--i
 .brand{display:flex;align-items:center;gap:9px;color:#fff;font-weight:700;font-size:12.5px;white-space:nowrap;padding:4px 8px 10px}
 .brand .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#3b82f6,#0ea5e9);display:grid;place-items:center;font-size:13px;color:#fff}
 .brand small{display:block;font-weight:400;font-size:10.5px;color:#93a4bd}
-.nav-h{font-size:10.5px;color:#7d8fa9;padding:10px 10px 4px;letter-spacing:.06em}
-.nav a{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:8px;color:#cbd5e1;text-decoration:none;font-size:12.5px}
+.nav-h{font-size:10.5px;color:#7d8fa9;padding:8px 10px 3px;letter-spacing:.06em}
+.nav.cms a{color:#8ea0b8;padding:5px 10px}
+.opt-h{margin:10px 4px 0;padding:8px 6px 2px;border-top:1px solid rgba(255,255,255,.12);color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;gap:6px}
+.opt-h span{white-space:nowrap;font-size:9.5px;font-weight:600;color:#fde68a;border:1px solid rgba(253,230,138,.5);border-radius:4px;padding:0 5px}
+.nav a{display:flex;align-items:center;gap:10px;padding:5px 10px;border-radius:8px;color:#cbd5e1;text-decoration:none;font-size:12.5px}
 .nav a.on{background:rgba(59,130,246,.22);color:#fff;font-weight:600}
 .nav a i{width:16px;height:16px;border-radius:4px;border:1.6px solid currentColor;opacity:.8;display:inline-block}
 .nav .cnt{margin-left:auto;background:#3b82f6;color:#fff;border-radius:10px;font-size:10px;padding:0 7px}

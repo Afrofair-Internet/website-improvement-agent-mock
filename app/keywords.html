@@ -1,0 +1,93 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><meta name="robots" content="noindex"><link rel="stylesheet" href="app.css">
+<style>.content{gap:12px;padding:16px 22px}.card{padding:12px 16px}
+.sum{grid-template-columns:repeat(4,1fr)} .sum .card{padding:10px 14px}
+.lay{display:grid;grid-template-columns:1fr 372px;gap:12px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0}
+.tabs{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.add{display:flex;gap:8px;align-items:center;background:var(--bg);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.add input{flex:1;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:12.5px;background:#fff}
+.add .chip{background:#fff}
+td{padding:6px 8px}
+td .x{color:var(--ink-4);font-size:11px}
+.cand{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line-2)}
+.cand:last-child{border:0}
+.cand div{flex:1}.cand b{display:block;font-size:12.5px}.cand span{font-size:11px;color:var(--ink-3)}
+.cand .btn{padding:4px 10px;font-size:11.5px}
+.meter{height:10px;border-radius:5px;background:#edf2f7;overflow:hidden;margin:6px 0 4px}
+.meter span{display:block;height:100%;background:var(--blue);border-radius:5px}
+.pane[hidden]{display:none}</style><link rel="stylesheet" href="mock.css"></head>
+<body data-active="keywords" data-title="キーワード・質問・競合" data-crumb="観測する対象を決めます。AIの候補から選ぶことも、自分で追加することもできます" data-top='<span class="chip on">観測量: 標準</span><span class="chip">次の見直し: 2027年2月</span>'>
+<div id="content">
+ <div class="grid sum">
+  <div class="card kpi"><div class="lb">重要キーワード</div><div class="v"><span id="nKw">28</span><small>/ 30語</small></div><span class="muted" style="font-size:11px">順位・AI Overview を隔週で調査</span></div>
+  <div class="card kpi"><div class="lb">AIへの質問（固定）</div><div class="v"><span id="nQ">46</span><small>/ 50問</small></div><span class="muted" style="font-size:11px">ChatGPT系・Gemini系に定期的に質問</span></div>
+  <div class="card kpi"><div class="lb">競合</div><div class="v"><span id="nC">5</span><small>/ 5社</small></div><span class="muted" style="font-size:11px">検索上の競合と事業上の競合を区別</span></div>
+  <div class="card kpi"><div class="lb">うち自分で追加したもの</div><div class="v"><span id="nMan">9</span><small>件</small></div><span class="muted" style="font-size:11px">AIの候補から採用 70件</span></div>
+ </div>
+ <div class="lay">
+  <div class="col">
+   <div class="card" style="flex:1">
+    <div class="tabs"><span class="chip on" data-tab="kw">重要キーワード</span><span class="chip" data-tab="q">AIへの質問</span><span class="chip" data-tab="c">競合</span></div>
+
+    <div class="pane" data-pane="kw">
+     <div class="add"><input id="kwIn" placeholder="キーワードを入力（例：アルミ 切削 試作）"><span class="chip">地域: 広島県</span><span class="chip">端末: スマホ・PC</span><span class="btn pri" id="kwAdd">追加する</span></div>
+     <table id="kwT"><tr><th>キーワード</th><th>追加元</th><th class="n">月間表示</th><th class="n">現在順位</th><th class="n">前月比</th><th>状態</th><th></th></tr>
+      <tr><td><b>精密部品 試作 広島</b></td><td><span class="tag t-blue">AI候補</span></td><td class="n">1,240</td><td class="n">6位</td><td class="n up">▲3</td><td><span class="tag t-green">観測中</span></td><td><span class="x">外す</span></td></tr>
+      <tr><td><b>試作 1個から 金属</b></td><td><span class="tag t-blue">AI候補</span></td><td class="n">880</td><td class="n">9位</td><td class="n up">▲5</td><td><span class="tag t-green">観測中</span></td><td><span class="x">外す</span></td></tr>
+      <tr><td><b>治具 製作 広島</b></td><td><span class="tag t-violet">手動</span></td><td class="n">610</td><td class="n">4位</td><td class="n">—</td><td><span class="tag t-green">観測中</span></td><td><span class="x">外す</span></td></tr>
+      <tr><td><b>チタン 加工 広島</b></td><td><span class="tag t-violet">手動</span></td><td class="n">320</td><td class="n">圏外</td><td class="n">—</td><td><span class="tag t-green">観測中</span></td><td><span class="x">外す</span></td></tr>
+      <tr><td><b>短納期 切削加工</b></td><td><span class="tag t-blue">AI候補</span></td><td class="n">1,900</td><td class="n">14位</td><td class="n up">▲2</td><td><span class="tag t-green">観測中</span></td><td><span class="x">外す</span></td></tr>
+      <tr><td><b>図面なし 相談 加工</b></td><td><span class="tag t-blue">AI候補</span></td><td class="n">140</td><td class="n">3位</td><td class="n dn">▼1</td><td><span class="tag t-green">観測中</span></td><td><span class="x">外す</span></td></tr>
+      <tr><td><b>インコネル 切削</b></td><td><span class="tag t-violet">手動</span></td><td class="n">90</td><td class="n">22位</td><td class="n">—</td><td><span class="tag t-green">観測中</span></td><td><span class="x">外す</span></td></tr>
+      <tr><td><b>大学 研究 試作 依頼</b></td><td><span class="tag t-violet">手動</span></td><td class="n">70</td><td class="n">—</td><td class="n">—</td><td><span class="tag t-gray">次回から観測</span></td><td><span class="x">外す</span></td></tr>
+     </table>
+     <div class="muted" style="font-size:11px;margin-top:6px">ほか 20語 ／ 自分で追加したキーワードも、AIの候補と同じように分析の対象になります。月間表示は Search Console の実測値（11月）。</div>
+    </div>
+
+    <div class="pane" data-pane="q" hidden>
+     <div class="add"><input id="qIn" placeholder="AIに聞く質問を入力（例：広島で金属の試作を1個から頼める会社は？）"><span class="chip">種類: 比較検討</span><span class="btn pri" id="qAdd">追加する</span></div>
+     <table id="qT"><tr><th>質問</th><th>種類</th><th>追加元</th><th class="n">紹介率</th><th></th></tr>
+      <tr><td><b>広島で精密部品の試作を頼める会社は？</b></td><td>比較検討</td><td><span class="tag t-blue">AI候補</span></td><td class="n">50%</td><td><span class="x">外す</span></td></tr>
+      <tr><td><b>金属部品を1個だけ試作できる会社を教えて</b></td><td>比較検討</td><td><span class="tag t-blue">AI候補</span></td><td class="n">33%</td><td><span class="x">外す</span></td></tr>
+      <tr><td><b>チタンの切削加工に対応している中国地方の会社は？</b></td><td>比較検討</td><td><span class="tag t-violet">手動</span></td><td class="n">8%</td><td><span class="x">外す</span></td></tr>
+      <tr><td><b>試作の見積もりは何日くらいで出る？</b></td><td>情報収集</td><td><span class="tag t-blue">AI候補</span></td><td class="n">17%</td><td><span class="x">外す</span></td></tr>
+      <tr><td><b>みどり精工はどんな会社？</b></td><td>指名</td><td><span class="tag t-violet">手動</span></td><td class="n">100%</td><td><span class="x">外す</span></td></tr>
+     </table>
+     <div class="muted" style="font-size:11px;margin-top:6px">ほか 41問 ／ 紹介率は決まった質問での定点観測の値であり、利用者一人ひとりの画面と同じとは限りません。</div>
+    </div>
+
+    <div class="pane" data-pane="c" hidden>
+     <div class="add"><input id="cIn" placeholder="競合の会社名またはURLを入力"><span class="chip">種類: 検索上の競合</span><span class="btn pri" id="cAdd">追加する</span></div>
+     <table id="cT"><tr><th>会社</th><th>URL</th><th>種類</th><th>追加元</th><th></th></tr>
+      <tr><td><b>競合A社（架空）</b></td><td>a-seimitsu.example</td><td>検索上・事業上</td><td><span class="tag t-blue">AI候補</span></td><td><span class="x">外す</span></td></tr>
+      <tr><td><b>競合B社（架空）</b></td><td>b-kakou.example</td><td>検索上</td><td><span class="tag t-blue">AI候補</span></td><td><span class="x">外す</span></td></tr>
+      <tr><td><b>競合C社（架空）</b></td><td>c-proto.example</td><td>事業上</td><td><span class="tag t-violet">手動</span></td><td><span class="x">外す</span></td></tr>
+      <tr><td><b>競合D社（架空）</b></td><td>d-metal.example</td><td>検索上</td><td><span class="tag t-blue">AI候補</span></td><td><span class="x">外す</span></td></tr>
+      <tr><td><b>競合E社（架空）</b></td><td>e-jig.example</td><td>事業上</td><td><span class="tag t-violet">手動</span></td><td><span class="x">外す</span></td></tr>
+     </table>
+    </div>
+   </div>
+  </div>
+  <div class="col">
+   <div class="card"><h3>AIが提案する候補<span class="sub">Search Console の実績と企業情報から</span></h3>
+    <div id="cands">
+     <div class="cand"><div><b>難削材 加工 試作</b><span>表示 420回/月・平均28位。強み「難削材の実績」と一致</span></div><span class="btn" data-pick="1">採用</span><span class="btn" data-skip="1">見送り</span></div>
+     <div class="cand"><div><b>医療機器 部品 試作</b><span>事例ページに医療用ケースあり。競合2社が上位</span></div><span class="btn" data-pick="1">採用</span><span class="btn" data-skip="1">見送り</span></div>
+     <div class="cand"><div><b>真鍮 切削 小ロット</b><span>表示 260回/月・クリック 0。title の改善余地</span></div><span class="btn" data-pick="1">採用</span><span class="btn" data-skip="1">見送り</span></div>
+    </div>
+    <div class="muted" style="font-size:11px;margin-top:4px">候補は四半期ごと・企業情報の変更時に「調査戦略」の部品が作ります。</div>
+   </div>
+   <div class="card"><h3>上限と費用</h3>
+    <div style="font-size:12px">重要キーワード <b id="mKw">28</b> / 30語</div><div class="meter"><span id="barKw" style="width:93%"></span></div>
+    <div style="font-size:12px;margin-top:6px">AIへの質問 <b>46</b> / 50問</div><div class="meter"><span style="width:92%"></span></div>
+    <p class="muted" style="font-size:11px;margin-top:6px">キーワードと質問の数は、調査の費用に直接効きます。観測量「標準」の上限を超える場合は、担当者に「多め」への変更をご相談ください。外したキーワードの過去データは残ります。</p>
+   </div>
+   <div class="card"><h3>見直しのタイミング</h3>
+    <table><tr><td>AIの候補の更新</td><td>四半期ごと・企業情報の変更時</td></tr>
+    <tr><td>自分での追加・削除</td><td>いつでも（翌回の調査から反映）</td></tr>
+    <tr><td>担当者の確認</td><td>初回面談・四半期の振り返り</td></tr></table>
+   </div>
+  </div>
+ </div>
+</div>
+<script src="shell.js"></script><script src="mock.js"></script></body></html>

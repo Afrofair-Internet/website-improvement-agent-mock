@@ -1,0 +1,64 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><meta name="robots" content="noindex"><link rel="stylesheet" href="app.css">
+<style>.content{gap:12px;padding:16px 22px}.card{padding:12px 16px}
+.sum{grid-template-columns:repeat(4,1fr)} .sum .card{padding:10px 14px}
+.lay{display:grid;grid-template-columns:1fr 330px;gap:12px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0}
+td{padding:4px 7px;white-space:nowrap} th{padding:6px 7px;white-space:nowrap} #parts td:first-child{white-space:normal}
+td b{font-size:12.3px} td .d{display:block;font-size:10.5px;color:var(--ink-3)}
+td .btn{padding:3px 10px;font-size:11px}
+.grp td{background:#fafbfd;font-size:10.5px;font-weight:700;color:var(--ink-3);padding:4px 8px;letter-spacing:.04em}
+.set{border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px}
+.set b{font-size:12.5px;display:flex;align-items:center;gap:8px}
+.set b .btn{margin-left:auto;padding:3px 10px;font-size:11px}
+.set .p{font-size:11px;color:var(--ink-3);margin-top:3px}
+.log td{font-size:11.2px;padding:4px 6px} .log td:nth-child(2){white-space:normal}</style><link rel="stylesheet" href="mock.css"></head>
+<body data-active="agents" data-title="分析部品と実行履歴" data-crumb="担当者向け ／ 部品ごとに、必要なものを必要なタイミングで実行します" data-top='<span class="chip">期間: 2026年12月</span><span class="chip on">対象: みどり精工</span>'>
+<div id="content">
+ <div class="grid sum">
+  <div class="card kpi"><div class="lb">今月の実行</div><div class="v">146<small>回</small></div><span class="muted" style="font-size:11px">うちAIを使う部品 21回</span></div>
+  <div class="card kpi"><div class="lb">今月の費用（トークン・API）</div><div class="v">1,180<small>円</small></div><span class="muted" style="font-size:11px">上限 2,000円／超えたら自動停止</span></div>
+  <div class="card kpi"><div class="lb">手動で実行した回数</div><div class="v">3<small>回</small></div><span class="muted" style="font-size:11px">ページ単位の再分析 2・候補更新 1</span></div>
+  <div class="card kpi"><div class="lb">失敗</div><div class="v" style="color:var(--amber)">1<small>件</small></div><span class="muted" style="font-size:11px">順位調査 12/2 → 自動で再実行・成功</span></div>
+ </div>
+ <div class="lay">
+  <div class="card" style="overflow:hidden">
+   <h3>分析部品<span class="sub">収集はプログラム、解釈と提案はAI。部品ごとに単独で呼べます</span></h3>
+   <table id="parts"><tr><th>部品</th><th>処理</th><th>動くタイミング</th><th>最終実行</th><th>状態</th><th class="n">今月</th><th></th></tr>
+    <tr class="grp"><td colspan="7">集める（AIは使わない・安価なAIで解析のみ）</td></tr>
+    <tr><td><b>検索データ取得</b><span class="d">Search Console・GA4</span></td><td><span class="tag t-gray">プログラム</span></td><td>毎日 6:00</td><td>12/13 06:00</td><td><span class="tag t-green">正常</span></td><td class="n">—</td><td><span class="btn">今すぐ実行</span></td></tr>
+    <tr><td><b>順位・AI Overview 調査</b><span class="d">重要キーワード 28語</span></td><td><span class="tag t-gray">プログラム</span></td><td>隔週</td><td>12/09 04:00</td><td><span class="tag t-green">正常</span></td><td class="n">24円</td><td><span class="btn">今すぐ実行</span></td></tr>
+    <tr><td><b>生成AIの定点観測</b><span class="d">質問 46問 × 2回</span></td><td><span class="tag t-gray">プログラム</span> <span class="tag t-blue">安価AI</span></td><td>隔週</td><td>12/09 05:00</td><td><span class="tag t-green">正常</span></td><td class="n">935円</td><td><span class="btn">今すぐ実行</span></td></tr>
+    <tr><td><b>サイト・競合ページ取得</b><span class="d">自社は毎週・競合は毎月</span></td><td><span class="tag t-gray">プログラム</span></td><td>毎週・毎月</td><td>12/08 03:00</td><td><span class="tag t-green">正常</span></td><td class="n">—</td><td><span class="btn">今すぐ実行</span></td></tr>
+    <tr class="grp"><td colspan="7">考える（AI）</td></tr>
+    <tr><td><b>調査戦略</b><span class="d">キーワード・質問・競合の候補</span></td><td><span class="tag t-violet">AI</span></td><td>四半期＋設定変更時</td><td>12/05 10:12</td><td><span class="tag t-green">完了</span></td><td class="n">18円</td><td><span class="btn">今すぐ実行</span></td></tr>
+    <tr><td><b>SEO・AIO・GEO 分析</b></td><td><span class="tag t-violet">AI</span></td><td>月1回＋随時</td><td>12/03 07:40</td><td><span class="tag t-green">完了</span></td><td class="n">55円</td><td><span class="btn">今すぐ実行</span></td></tr>
+    <tr><td><b>競合・コンテンツ分析</b></td><td><span class="tag t-violet">AI</span></td><td>月1回</td><td>12/03 07:41</td><td><span class="tag t-green">完了</span></td><td class="n">35円</td><td><span class="btn">今すぐ実行</span></td></tr>
+    <tr><td><b>アクセス解析</b></td><td><span class="tag t-violet">AI</span></td><td>月1回</td><td>12/03 07:41</td><td><span class="tag t-green">完了</span></td><td class="n">25円</td><td><span class="btn">今すぐ実行</span></td></tr>
+    <tr><td><b>UX・CRO 分析</b></td><td><span class="tag t-violet">AI</span></td><td>月1回＋随時</td><td>12/11 15:20</td><td><span class="tag t-green">完了</span></td><td class="n">30円</td><td><span class="btn">今すぐ実行</span></td></tr>
+    <tr class="grp"><td colspan="7">まとめる・確かめる（お客様に出す前に必ず通す）</td></tr>
+    <tr><td><b>統合・優先順位付け</b><span class="d">重複・矛盾の調整</span></td><td><span class="tag t-violet">AI</span></td><td>分析のあと</td><td>12/11 15:22</td><td><span class="tag t-green">完了</span></td><td class="n">28円</td><td><span class="btn">今すぐ実行</span></td></tr>
+    <tr><td><b>改善案の作成</b><span class="d">AI更新枠・CMS下書き用</span></td><td><span class="tag t-violet">AI</span></td><td>統合のあと</td><td>12/11 15:23</td><td><span class="tag t-green">完了</span></td><td class="n">20円</td><td><span class="btn">今すぐ実行</span></td></tr>
+    <tr><td><b>品質検査</b><span class="d">数値照合・禁止事項・HTML検査</span></td><td><span class="tag t-violet">AI</span> <span class="tag t-gray">プログラム</span></td><td>改善案のあと（必須）</td><td>12/11 15:24</td><td><span class="tag t-green">6/6 合格</span></td><td class="n">10円</td><td><span class="btn">今すぐ実行</span></td></tr>
+    <tr><td><b>効果測定と解説</b></td><td><span class="tag t-gray">プログラム</span> <span class="tag t-violet">AI</span></td><td>反映後30/60/90日</td><td>12/10 09:00</td><td><span class="tag t-green">完了</span></td><td class="n">—</td><td><span class="btn">今すぐ実行</span></td></tr>
+   </table>
+  </div>
+  <div class="col">
+   <div class="card"><h3>よく使う組み合わせ</h3>
+    <div class="set"><b>月次の総合分析<span class="btn" data-run="月次の総合分析">実行</span></b><div class="p">4つの分析 → 統合 → 改善案 → 品質検査。毎月1日に自動</div></div>
+    <div class="set"><b>このページだけ再分析<span class="btn pri" data-run="このページだけ再分析">実行</span></b><div class="p">ページを選び、SEO・UX/CRO 分析 → 統合 → 品質検査。ページを更新した後などに</div></div>
+    <div class="set"><b>キーワードの候補を更新<span class="btn" data-run="キーワードの候補を更新">実行</span></b><div class="p">調査戦略だけを実行。企業情報を変えた後に</div></div>
+    <div class="muted" style="font-size:11px">どの組み合わせでも、お客様に出す提案は統合と品質検査を必ず通ります。</div>
+   </div>
+   <div class="card" style="flex:1"><h3>実行履歴</h3>
+    <table class="log" id="log"><tr><th>日時</th><th>内容</th><th>実行</th></tr>
+     <tr><td>12/11 15:20</td><td>このページだけ再分析（/p/titanium/）</td><td>担当者</td></tr>
+     <tr><td>12/09 05:00</td><td>生成AIの定点観測</td><td>定期</td></tr>
+     <tr><td>12/05 10:12</td><td>キーワードの候補を更新</td><td>担当者</td></tr>
+     <tr><td>12/03 07:40</td><td>月次の総合分析</td><td>定期</td></tr>
+     <tr><td>12/02 04:00</td><td>順位調査 → 失敗・再実行で成功</td><td>定期</td></tr>
+    </table>
+   </div>
+  </div>
+ </div>
+</div>
+<script src="shell.js"></script><script src="mock.js"></script></body></html>
