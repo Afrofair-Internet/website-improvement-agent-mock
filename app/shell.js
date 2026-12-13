@@ -1,5 +1,7 @@
 // 画面の外枠（サイドバー・ヘッダー）と簡易チャート。すべて架空データ。
-const CMS_NAV = ['ページ・お知らせ','承認・公開','サイト設定'];  // CMS本体の既存メニュー（仮。上野さんの画面に合わせて差し替え）
+// 現行CMSのお客様ポータルのメニュー（afro-cms-demo src/components/layout/nav.ts、2026-12-13 時点）。
+// 「レポート（改善診断）」＝段階8 改善・AI診断を広げて、改善エージェントの画面をその下に並べる
+const CMS_NAV = ['ホーム','確認・承認','スケジュール','相談','素材ドライブ'];
 const NAV = [
   ['分析', [['dashboard','総合ダッシュボード'],['seo','SEO分析'],['ai','AI検索（AIO・GEO）'],['competitor','競合比較'],['heatmap','ヒートマップ・UX']]],
   ['改善', [['recs','AI改善提案',6],['effect','施策別の効果測定'],['report','月次レポート']]],
@@ -8,10 +10,10 @@ const NAV = [
 function shell(){
   const b=document.body, active=b.dataset.active, title=b.dataset.title, crumb=b.dataset.crumb||'';
   const content=document.getElementById('content');
-  const cms=`<div class="nav-h">CMS</div><div class="nav cms">`+CMS_NAV.map(l=>`<a data-k="cms"><i></i>${l}</a>`).join('')+'</div>';
-  const nav=cms+`<div class="opt-h">改善エージェント<span>オプション</span></div>`+NAV.map(([h,items])=>`<div class="nav-h">${h}</div><div class="nav">`+items.map(([k,l,c])=>`<a data-k="${k}" class="${k===active?'on':''}"><i></i>${l}${c?`<span class="cnt">${c}</span>`:''}</a>`).join('')+'</div>').join('');
+  const cms=`<div class="nav-h">お客様ポータル</div><div class="nav cms">`+CMS_NAV.map(l=>`<a data-k="cms"><i></i>${l}</a>`).join('')+'</div>';
+  const nav=cms+`<div class="opt-h">レポート（改善診断）<span>オプション</span></div>`+NAV.map(([h,items])=>`<div class="nav-h">${h}</div><div class="nav">`+items.map(([k,l,c])=>`<a data-k="${k}" class="${k===active?'on':''}"><i></i>${l}${c?`<span class="cnt">${c}</span>`:''}</a>`).join('')+'</div>').join('');
   const app=document.createElement('div'); app.className='app';
-  app.innerHTML=`<aside class="side"><div class="brand"><div class="logo">A</div><div>アフロAI-CMS<small>管理画面</small></div></div>${nav}
+  app.innerHTML=`<aside class="side"><div class="brand"><div class="logo">A</div><div>アフロAI-CMS<small>お客様ポータル</small></div></div>${nav}
   <div class="site"><span class="muted">対象サイト</span><b>株式会社みどり精工（架空）</b>midori-seiko.example</div></aside>
   <div class="main"><div class="top"><h1>${title}</h1><span class="crumb">${crumb}</span><span class="sp"></span>
   ${b.dataset.top||'<span class="chip">期間: 2026年11月</span><span class="chip">比較: 前月</span>'}<div class="avatar">担</div></div></div>`;

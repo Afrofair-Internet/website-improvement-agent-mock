@@ -32,7 +32,7 @@
   // ---- サイドバー ----
   $$('.side .nav a').forEach(a => {
     if (PAGE[a.dataset.k]) a.href = PAGE[a.dataset.k];
-    else todo(a, 'CMS本体の既存画面です（このモックの対象外）');
+    else todo(a, '現行CMSのお客様ポータルの画面です（このモックの対象外）');
   });
   link($('.side .brand'), 'dashboard.html');
 
