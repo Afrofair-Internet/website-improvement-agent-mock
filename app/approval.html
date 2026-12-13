@@ -1,0 +1,54 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><meta name="robots" content="noindex"><link rel="stylesheet" href="app.css">
+<style>.content{gap:12px;padding:14px 22px}.card{padding:12px 16px}
+.lay{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.meta div{background:var(--bg);border-radius:8px;padding:7px 10px;font-size:11px;color:var(--ink-3)}
+.meta b{display:block;font-size:13px;color:var(--ink)}
+.ev li{font-size:12px;margin:3px 0 3px 16px}
+.diff{font-family:Consolas,"Noto Sans JP",monospace;font-size:11.5px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.diff div{padding:3px 10px;white-space:pre-wrap}
+.diff .h{background:#f8fafc;color:var(--ink-3);border-bottom:1px solid var(--line)}
+.diff .m{background:#fdecec;color:#991b1b}.diff .p{background:#e7f6ec;color:#166534}
+.pv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pv .f{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pv .lbl{font-size:11px;font-weight:700;padding:5px 10px;background:#f8fafc;border-bottom:1px solid var(--line)}
+.mini{font-size:9.5px;padding:10px;height:168px}
+.mini h5{font-size:12px;margin-bottom:6px}.mini .ln{height:5px;border-radius:3px;background:#e5e7eb;margin:5px 0}
+.mini .hl{outline:2px dashed #16a34a;outline-offset:2px;border-radius:4px}
+.act{display:flex;gap:8px;align-items:center}
+.ck li{list-style:none;font-size:12px;margin:3px 0}.ck li::before{content:"✓";color:var(--green);font-weight:700;margin-right:6px}</style><link rel="stylesheet" href="mock.css"></head>
+<body data-active="recs" data-title="改善提案の詳細" data-crumb="REC-2026-11-002 ／ AI改善提案 ＞ 詳細" data-top='<span class="chip">← 一覧に戻る</span>'>
+<div id="content">
+ <div class="card" style="padding:10px 16px"><div style="display:flex;align-items:center;gap:10px"><span class="tag t-red">優先度 高</span><span class="tag t-blue">GEO</span><span class="tag t-blue">SEO</span><b style="font-size:15px">素材別の加工事例ページを新設（チタン加工）</b><span class="sp" style="flex:1"></span><span class="tag t-amber">承認待ち</span></div></div>
+ <div class="lay">
+  <div class="col">
+   <div class="card"><h3>課題と根拠データ<span class="sub">プログラムで集計した実測値</span></h3>
+    <div class="meta"><div>誤回答（AI）<b>2件 / 300回答</b></div><div>関連質問の紹介率<b>8%</b></div><div>競合A社の該当ページ<b>14ページ</b></div><div>関連KW表示回数<b>1,240回/月</b></div></div>
+    <ul class="ev" style="margin-top:8px"><li>ChatGPT系・Gemini系が「チタンは対応不可」と回答（11/08・11/15 の定点観測）</li><li>実際はチタン加工に対応（企業情報で登録済み）</li><li>自社サイト内に「チタン」の記載は設備一覧の1か所のみ</li></ul></div>
+   <div class="card"><h3>AIによる原因分析</h3><p style="font-size:12px;color:var(--ink-2)">生成AIが参照する公開情報に、チタン加工の実績・事例が存在しないため、対応可否を判断できず誤った回答になっている可能性があります。競合A社は素材別の事例ページが引用元になっています。（仮説であり、因果関係は効果測定で確認します）</p></div>
+   <div class="card"><h3>期待効果と測定方法</h3>
+    <table><tr><th>測定するKPI</th><th class="n">現在</th><th class="n">目標</th><th>測定時期</th></tr>
+    <tr><td>チタン関連質問の紹介率</td><td class="n">8%</td><td class="n">18%</td><td>30・60・90日後</td></tr>
+    <tr><td>企業情報の誤回答件数</td><td class="n">2件</td><td class="n">0件</td><td>週次の定点観測</td></tr>
+    <tr><td>「チタン 加工 広島」順位</td><td class="n">圏外</td><td class="n">20位以内</td><td>週次</td></tr></table></div>
+   <div class="card"><h3>リスクと品質検査</h3><div style="display:flex;gap:16px"><div><span class="tag t-green">変更リスク 低</span><p class="muted" style="font-size:11px;margin-top:4px">新規ページ追加のみ。既存URL・フォームに影響なし</p></div>
+    <ul class="ck"><li>根拠の数値が実測データと一致</li><li>禁止事項（価格の断定・他社名）なし</li><li>HTML検査（script・外部読み込みなし）</li><li>事実確認: 企業情報と照合済み</li></ul></div></div>
+  </div>
+  <div class="col">
+   <div class="card"><h3>変更内容<span class="sub">CMS の下書きとして作成（公開はされていません）</span></h3>
+    <div class="diff"><div class="h">/p/titanium/ （新規）  title・description</div>
+    <div class="p">+ title: チタン加工の事例｜試作1個から対応｜みどり精工（広島）</div>
+    <div class="p">+ description: 航空機部品・医療機器向けのチタン切削の事例を紹介。図面なしのご相談、1個からの試作に対応します。</div>
+    <div class="h">/company/ （既存）  構造化データ</div>
+    <div class="m">-   "knowsAbout": ["アルミ","ステンレス"]</div>
+    <div class="p">+   "knowsAbout": ["アルミ","ステンレス","チタン","真鍮"]</div></div></div>
+   <div class="card" style="flex:1"><h3>変更前後のプレビュー<span class="sub">ステージング環境・スマートフォン表示</span></h3>
+    <div class="pv"><div class="f"><div class="lbl">変更前（設備一覧）</div><div class="mini"><h5>設備一覧</h5><div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:60%"></div><div style="margin-top:8px;color:#64748b">※チタンの記載は機械仕様の1行のみ</div></div></div>
+    <div class="f"><div class="lbl" style="color:#166534">変更後（新規ページ）</div><div class="mini"><h5 class="hl">チタン加工の事例</h5><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px" class="hl"><div style="height:44px;background:#f0fdf4;border-radius:4px;padding:4px">航空機用ブラケット</div><div style="height:44px;background:#f0fdf4;border-radius:4px;padding:4px">医療用ケース</div></div><div class="ln" style="width:80%;margin-top:8px"></div><div style="background:#ea580c;color:#fff;border-radius:5px;text-align:center;padding:5px;margin-top:8px;font-weight:700">図面を送って相談する</div></div></div></div>
+    <div class="muted" style="font-size:11px;margin-top:8px">自動テスト: リンク切れ 0／表示崩れ検査 合格／Lighthouse 性能 94</div></div>
+   <div class="card act"><span class="muted" style="font-size:12px">承認すると CMS の承認フローに載り、お客様の公開操作で本番に反映されます。</span><span class="sp" style="flex:1"></span><span class="btn ng">却下（理由を入力）</span><span class="btn">保留</span><span class="btn ok">承認する</span></div>
+  </div>
+ </div>
+</div>
+<script src="shell.js"></script><script src="mock.js"></script></body></html>

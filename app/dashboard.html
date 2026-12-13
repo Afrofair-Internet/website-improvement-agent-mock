@@ -1,0 +1,73 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><meta name="robots" content="noindex"><link rel="stylesheet" href="app.css">
+<style>
+.kpis{grid-template-columns:repeat(7,1fr)}
+.kpis .card{padding:12px 14px}
+.kpis .v{font-size:22px}
+.kpis .lb{white-space:nowrap}
+.content{gap:12px;padding:16px 22px}
+.card{padding:12px 16px}
+.vis td{padding:6px 8px}
+.rec{padding:6px 0}
+.row2{grid-template-columns:1.55fr 1fr}
+.row3{grid-template-columns:1fr 1fr 1.25fr}
+.vis td:first-child{width:150px}
+.rec{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line-2)}
+.rec:last-child{border:0}
+.rec .ico{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.rec b{font-size:12.5px;display:block}
+.rec .m{font-size:11px;color:var(--ink-3)}
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.prog div{background:var(--bg);border-radius:8px;padding:8px 10px}
+.prog b{font-size:18px;display:block}
+.prog span{white-space:nowrap;font-size:11px}
+</style><link rel="stylesheet" href="mock.css"></head>
+<body data-active="dashboard" data-title="総合ダッシュボード" data-crumb="2026年11月度の状況">
+<div id="content">
+  <div class="grid kpis">
+    <div class="card kpi"><div class="lb">検索流入数</div><div class="v">3,250</div><span class="up">▲ 25.0% 前月比</span><div class="muted" style="font-size:10.5px">初回比 +170.8%</div></div>
+    <div class="card kpi"><div class="lb">問い合わせ件数</div><div class="v">38<small>件</small></div><span class="up">▲ 46.2% 前月比</span><div class="muted" style="font-size:10.5px">初回比 +280.0%</div></div>
+    <div class="card kpi"><div class="lb">コンバージョン率</div><div class="v">0.70<small>%</small></div><span class="up">▲ 0.12pt</span><div class="muted" style="font-size:10.5px">全流入 5,420 セッション</div></div>
+    <div class="card kpi"><div class="lb">平均順位（重要語）</div><div class="v">8.2<small>位</small></div><span class="up">▲ 3.5位 上昇</span><div class="muted" style="font-size:10.5px">初回 24.6位</div></div>
+    <div class="card kpi"><div class="lb">AI紹介率（GEO）</div><div class="v">32<small>%</small></div><span class="up">▲ 12pt</span><div class="muted" style="font-size:10.5px">50問×2モデル×3回</div></div>
+    <div class="card kpi"><div class="lb">AI引用率（AIO）</div><div class="v">18<small>%</small></div><span class="up">▲ 6pt</span><div class="muted" style="font-size:10.5px">出現61件中11件</div></div>
+    <div class="card kpi"><div class="lb">CTAクリック率</div><div class="v">2.1<small>%</small></div><span class="up">▲ 1.3pt</span><div class="muted" style="font-size:10.5px">トップページ・スマホ</div></div>
+  </div>
+  <div class="grid row2">
+    <div class="card"><h3>検索流入数の推移<span class="sub">オーガニック検索・セッション</span></h3>
+      <div id="trend"></div><h3 style="margin-top:6px">問い合わせ件数の推移<span class="sub">フォーム送信完了（GA4キーイベント＋CMS受信）</span></h3><div id="inq"></div></div>
+    <div class="card vis"><h3>AI検索への露出<span class="sub">定点観測・同一質問群</span></h3>
+      <table><tr><th>調査対象</th><th class="n">前月</th><th class="n">今月</th><th style="width:40%"></th></tr>
+      <tr><td><span class="dot" style="background:#0ea5e9"></span>Google AI Overview 引用率</td><td class="n">12%</td><td class="n"><b>18%</b></td><td><div class="bar"><span style="width:18%;background:#0ea5e9"></span></div></td></tr>
+      <tr><td><span class="dot" style="background:#2563eb"></span>ChatGPT 系 紹介率</td><td class="n">20%</td><td class="n"><b>36%</b></td><td><div class="bar"><span style="width:36%"></span></div></td></tr>
+      <tr><td><span class="dot" style="background:#7c3aed"></span>Gemini 系 紹介率</td><td class="n">20%</td><td class="n"><b>28%</b></td><td><div class="bar"><span style="width:28%;background:#7c3aed"></span></div></td></tr>
+      </table>
+      <h3 style="margin-top:14px">競合とのAI紹介率比較<span class="sub">ChatGPT・Gemini 合算</span></h3>
+      <table><tr><td>競合A社</td><td style="width:60%"><div class="bar"><span style="width:48%;background:#94a3b8"></span></div></td><td class="n">48%</td></tr>
+      <tr><td><b>自社</b></td><td><div class="bar"><span style="width:32%"></span></div></td><td class="n"><b>32%</b></td></tr>
+      <tr><td>競合B社</td><td><div class="bar"><span style="width:26%;background:#94a3b8"></span></div></td><td class="n">26%</td></tr>
+</table>
+    </div>
+  </div>
+  <div class="grid row3">
+    <div class="card"><h3>重要キーワードの順位分布<span class="sub">30語</span></h3><div id="rank"></div></div>
+    <div class="card"><h3>施策の実施状況</h3>
+      <div class="prog"><div><span class="muted">提案</span><b>6</b></div><div><span class="muted">承認待ち</span><b style="color:var(--amber)">3</b></div><div><span class="muted">反映済み</span><b style="color:var(--blue)">14</b></div><div><span class="muted">効果測定中</span><b style="color:var(--green)">5</b></div></div>
+      <table><tr><th>施策</th><th>経過</th><th class="n">判定</th></tr>
+      <tr><td>FAQ追加（短納期試作）</td><td>60日</td><td class="n"><span class="tag t-green">目標達成</span></td></tr>
+      <tr><td>title改善 5ページ</td><td>30日</td><td class="n"><span class="tag t-blue">改善傾向</span></td></tr>
+      <tr><td>スマホ固定CTA</td><td>30日</td><td class="n"><span class="tag t-gray">判定保留</span></td></tr></table>
+    </div>
+    <div class="card"><h3>今月の改善提案<span class="r"><span class="tag t-blue">6件</span></span></h3>
+      <div class="rec"><div class="ico t-red">高</div><div><b>問い合わせ導線をファーストビューに追加</b><span class="m">CRO・トップページ ／ 根拠: 問い合わせ欄到達率 18%</span></div></div>
+      <div class="rec"><div class="ico t-red">高</div><div><b>「精密部品 試作 広島」向け事例ページの新設</b><span class="m">SEO・GEO ／ 根拠: 競合3社が事例で引用されている</span></div></div>
+      <div class="rec"><div class="ico t-amber">中</div><div><b>会社概要に構造化データ（Organization）を追加</b><span class="m">AIO・GEO ／ 根拠: 企業情報の誤回答 2件</span></div></div>
+    </div>
+  </div>
+</div>
+<script src="shell.js"></script>
+<script>
+lineChart(document.getElementById('trend'),{labels:['6月','7月','8月','9月','10月','11月'],w:690,h:150,max:3500,series:[
+ {data:[1200,1450,1800,2200,2600,3250],color:'#2563eb',area:true}]});
+barChart(document.getElementById('inq'),{labels:['6月','7月','8月','9月','10月','11月'],data:[10,13,18,21,26,38],w:690,h:112,max:40,color:'#16a34a',highlight:5});
+barChart(document.getElementById('rank'),{labels:['1-3位','4-10位','11-20位','21-50位','圏外'],data:[4,9,8,6,3],w:360,h:170,max:12,color:'#2563eb'});
+</script><script src="mock.js"></script></body></html>

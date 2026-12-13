@@ -1,0 +1,33 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><meta name="robots" content="noindex"><link rel="stylesheet" href="app.css">
+<style>.content{gap:12px;padding:16px 22px}.card{padding:12px 16px}
+.r2{grid-template-columns:1.2fr 1fr} td{padding:10px 8px}
+.note{font-size:11px;color:var(--ink-3);background:var(--bg);border-radius:8px;padding:8px 10px;line-height:1.7}</style><link rel="stylesheet" href="mock.css"></head>
+<body data-active="effect" data-title="施策別の効果測定" data-crumb="反映日から30・60・90日後に自動で測定">
+<div id="content">
+ <div class="card"><h3>施策の一覧<span class="sub">比較: 反映前28日間 と 反映後の同じ長さの期間 ／ 対照: 未変更ページの同期間の変化</span></h3>
+ <table><tr><th>施策ID</th><th>施策</th><th>対象</th><th>反映日</th><th>KPI</th><th class="n">反映前</th><th class="n">30日後</th><th class="n">60日後</th><th class="n">対照の変化</th><th>判定</th></tr>
+ <tr><td>REC-08-003</td><td>title・description 改善</td><td>サービス 5p</td><td>8/20</td><td>CTR</td><td class="n">2.1%</td><td class="n">3.0%</td><td class="n"><b>3.5%</b></td><td class="n">+0.1pt</td><td><span class="tag t-green">目標達成</span></td></tr>
+ <tr><td>REC-09-001</td><td>FAQ追加（短納期試作）</td><td>FAQ</td><td>9/12</td><td>AIO引用率</td><td class="n">8%</td><td class="n">12%</td><td class="n"><b>18%</b></td><td class="n">+1pt</td><td><span class="tag t-green">目標達成</span></td></tr>
+ <tr><td>REC-09-004</td><td>導入事例を3件追加</td><td>事例</td><td>9/25</td><td>問い合わせ数</td><td class="n">12件</td><td class="n">15件</td><td class="n"><b>18件</b></td><td class="n">−</td><td><span class="tag t-blue">改善傾向</span></td></tr>
+ <tr><td>REC-10-002</td><td>内部リンク改善</td><td>製品一覧</td><td>10/08</td><td>平均順位</td><td class="n">18位</td><td class="n"><b>11位</b></td><td class="n">測定前</td><td class="n">2位上昇</td><td><span class="tag t-blue">改善傾向</span></td></tr>
+ <tr><td>REC-10-005</td><td>スマホ固定CTA</td><td>トップ</td><td>10/30</td><td>CTA CTR</td><td class="n">0.8%</td><td class="n"><b>1.1%</b></td><td class="n">測定前</td><td class="n">−</td><td><span class="tag t-gray">判定保留</span></td></tr>
+ </table></div>
+ <div class="grid r2">
+  <div class="card"><h3>REC-08-003 の推移<span class="sub">CTR（週次）・縦線は反映日</span><span class="r legend"><span><i style="background:#2563eb"></i>施策ページ</span><span><i style="background:#94a3b8"></i>未変更ページ（対照）</span></span></h3><div id="ch" style="position:relative"></div></div>
+  <div class="card"><h3>判定の考え方</h3>
+   <table><tr><th>判定</th><th>条件（例）</th></tr>
+   <tr><td><span class="tag t-green">目標達成</span></td><td>目標値に到達し、対照との差が十分に大きい</td></tr>
+   <tr><td><span class="tag t-blue">改善傾向</span></td><td>改善しているが、目標未達または測定期間が不足</td></tr>
+   <tr><td><span class="tag t-gray">判定保留</span></td><td>サンプル不足（例: クリック100未満、セッション1,000未満）。複数月で再評価</td></tr>
+   <tr><td><span class="tag t-red">効果なし</span></td><td>90日後も対照と差が無い。次の施策の参考に記録</td></tr></table>
+   <div class="note" style="margin-top:8px">前後比較だけでは施策と成果の因果関係を断定できません。季節性・検索アルゴリズムの更新・競合の変化・広告の影響を記録し、未変更ページとの比較と前年同月比を併記します。</div></div>
+ </div>
+</div>
+<script src="shell.js"></script>
+<script>
+const el=document.getElementById('ch');
+lineChart(el,{labels:['7/22','7/29','8/5','8/12','8/19','8/26','9/2','9/9','9/16','9/23','9/30','10/7','10/14'],w:640,h:250,max:4,min:0,unit:'%',series:[
+ {data:[2.0,2.2,2.1,2.0,2.1,2.5,2.9,3.0,3.1,3.3,3.4,3.5,3.6],color:'#2563eb'},{data:[1.8,1.9,1.8,1.9,1.9,1.8,1.9,2.0,1.9,1.9,2.0,2.0,1.9],color:'#94a3b8',dash:true}]});
+const svg=el.querySelector('svg'); const x=44+(640-56)*4.15/12;
+svg.insertAdjacentHTML('beforeend',`<line x1="${x}" x2="${x}" y1="12" y2="224" stroke="#d97706" stroke-dasharray="4 3"/><text x="${x+5}" y="24" font-size="10" fill="#d97706">反映 8/20</text>`);
+</script><script src="mock.js"></script></body></html>

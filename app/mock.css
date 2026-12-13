@@ -1,0 +1,37 @@
+/* GitHub Pages 版だけの上書き。画面のデザインは mockups/src/app.css のまま（1440×900） */
+html{background:#dfe5ee}
+html,body{width:auto;height:auto;overflow:visible}
+body{padding-bottom:44px;background:#dfe5ee}
+.app{width:1440px;margin:0 auto;box-shadow:0 0 0 1px #cfd8e4}
+.mk-link{cursor:pointer}
+.side .nav a:not(.on):hover{background:rgba(255,255,255,.07);color:#fff}
+.side .brand.mk-link:hover{opacity:.85}
+.chip.mk-link:hover,.btn.mk-link:hover{filter:brightness(.96)}
+.btn.mk-link:active{transform:translateY(1px)}
+.rec.mk-link:hover b,table.mk-link:hover td{color:var(--blue)}
+.mk-row{cursor:pointer}
+.mk-row:hover td{background:#f5f8ff}
+.mk-done{opacity:.6;pointer-events:none}
+.mk-diffonly .pv{grid-template-columns:1fr!important}
+.mk-diffonly .pv>.fr:first-child{display:none!important}
+
+.mk-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:14px;height:44px;padding:0 20px;
+  background:#0f2a4a;color:#cbd5e1;font-size:12.5px}
+.mk-bar b{color:#fff;background:#d97706;border-radius:6px;padding:2px 9px;font-size:11.5px}
+.mk-bar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk-bar a{color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+.mk-bar a:hover{text-decoration:underline}
+.mk-bar button{background:transparent;border:1px solid #47607f;color:#cbd5e1;border-radius:6px;padding:4px 10px;font:inherit;font-size:11.5px;cursor:pointer;white-space:nowrap}
+.mk-bar button:hover{color:#fff;border-color:#93a4bd}
+
+.mk-toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-8px);z-index:70;background:#0f172a;color:#fff;
+  padding:10px 18px;border-radius:10px;font-size:13px;box-shadow:0 10px 30px rgba(15,23,42,.25);opacity:0;pointer-events:none;transition:.2s}
+.mk-toast.show{opacity:1;transform:translate(-50%,0)}
+
+.mk-modal{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.45);display:grid;place-items:center}
+.mk-dlg{background:#fff;border-radius:14px;padding:22px 24px;width:460px;box-shadow:0 20px 60px rgba(15,23,42,.3)}
+.mk-dlg h3{font-size:16px;margin-bottom:10px}
+.mk-dlg p{font-size:13px;color:var(--ink-2);line-height:1.7;margin-bottom:12px}
+.mk-dlg select,.mk-dlg textarea{display:block;width:100%;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:10px}
+.mk-act{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.mk-act .btn{cursor:pointer;font-family:inherit}

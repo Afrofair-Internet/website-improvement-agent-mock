@@ -1,0 +1,45 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><meta name="robots" content="noindex"><link rel="stylesheet" href="app.css">
+<style>.content{gap:12px;padding:16px 22px}.card{padding:12px 16px}
+.k3{grid-template-columns:repeat(3,1fr)} .r2{grid-template-columns:1fr 1.3fr} .r3{grid-template-columns:1.3fr 1fr}
+.eng{display:flex;align-items:center;gap:16px}.eng .t{font-size:12px;color:var(--ink-3)}.eng b{font-size:13px}
+td{padding:9px 8px} .q{max-width:330px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cond{font-size:11px;color:var(--ink-3);background:var(--bg);border-radius:8px;padding:8px 10px;line-height:1.7}</style><link rel="stylesheet" href="mock.css"></head>
+<body data-active="ai" data-title="AI検索分析（AIO・GEO）" data-crumb="固定質問群による定点観測（週次）" data-top='<span class="chip on">固定質問群 50問</span><span class="chip">発掘質問群 18問</span><span class="chip">期間: 2026年11月</span>'>
+<div id="content">
+ <div class="grid k3">
+  <div class="card eng"><div id="d1"></div><div><div class="t">Google AI Overview</div><b>自社サイト引用率 18%</b><div class="muted" style="font-size:11px">対象KW 120回の検索中 出現 61回・うち引用 11回</div><span class="up">▲ 6pt 前月比</span></div></div>
+  <div class="card eng"><div id="d2"></div><div><div class="t">ChatGPT 系（API・Web検索あり）</div><b>自社紹介率 36%</b><div class="muted" style="font-size:11px">50問 × 3回 = 150回答中 54回答</div><span class="up">▲ 16pt 前月比</span></div></div>
+  <div class="card eng"><div id="d3"></div><div><div class="t">Gemini 系（API・Google検索グラウンディング）</div><b>自社紹介率 28%</b><div class="muted" style="font-size:11px">50問 × 3回 = 150回答中 42回答</div><span class="up">▲ 8pt 前月比</span></div></div>
+ </div>
+ <div class="grid r2">
+  <div class="card"><h3>紹介率の推移<span class="sub">固定質問群のみ</span><span class="r legend"><span><i style="background:#2563eb"></i>ChatGPT系</span><span><i style="background:#7c3aed"></i>Gemini系</span><span><i style="background:#0ea5e9"></i>AIO引用率</span></span></h3><div id="tr"></div></div>
+  <div class="card"><h3>質問別の結果<span class="sub">○ 紹介あり ／ ◎ 自社サイトを引用 ／ − なし（3回中の多数）</span></h3>
+  <table><tr><th>質問（固定）</th><th>カテゴリ</th><th class="n">ChatGPT</th><th class="n">Gemini</th><th class="n">AIO</th></tr>
+  <tr><td class="q">広島で精密部品の試作を1個から頼める会社は？</td><td>比較検討</td><td class="n">◎</td><td class="n">○</td><td class="n">◎</td></tr>
+  <tr><td class="q">アルミ切削で短納期対応できる中国地方の加工業者</td><td>比較検討</td><td class="n">○</td><td class="n">−</td><td class="n">−</td></tr>
+  <tr><td class="q">治具製作を外注するときの選び方</td><td>情報収集</td><td class="n">−</td><td class="n">−</td><td class="n">○</td></tr>
+  <tr><td class="q">株式会社みどり精工の強みは？</td><td>指名</td><td class="n">◎</td><td class="n">◎</td><td class="n">−</td></tr>
+  <tr><td class="q">ステンレス溶接を広島で頼むならどこ？</td><td>比較検討</td><td class="n">−</td><td class="n">○</td><td class="n">−</td></tr></table></div>
+ </div>
+ <div class="grid r3">
+  <div class="card"><h3>生成AIが参照した情報源<span class="sub">回答に含まれた引用URLの集計（上位）</span></h3>
+  <table><tr><th>参照元</th><th>種別</th><th class="n">回数</th><th style="width:32%"></th></tr>
+  <tr><td>midori-seiko.example/case/</td><td><span class="tag t-blue">自社</span></td><td class="n">31</td><td><div class="bar"><span style="width:62%"></span></div></td></tr>
+  <tr><td>競合A社 /works/</td><td><span class="tag t-gray">競合</span></td><td class="n">44</td><td><div class="bar"><span style="width:88%;background:#94a3b8"></span></div></td></tr>
+  <tr><td>業界ポータル（製造業マッチング）</td><td><span class="tag t-violet">第三者</span></td><td class="n">27</td><td><div class="bar"><span style="width:54%;background:#7c3aed"></span></div></td></tr>
+  <tr><td>地域の商工会議所 会員名簿</td><td><span class="tag t-violet">第三者</span></td><td class="n">12</td><td><div class="bar"><span style="width:24%;background:#7c3aed"></span></div></td></tr></table></div>
+  <div class="card"><h3>企業情報の正確性<span class="sub">回答と登録済み企業情報の照合</span></h3>
+  <table><tr><td>所在地</td><td><span class="tag t-green">正確</span></td></tr>
+  <tr><td>対応素材（チタン）</td><td><span class="tag t-red">誤り 2件</span> <span class="muted">「対応不可」と回答</span></td></tr>
+  <tr><td>最小ロット</td><td><span class="tag t-amber">古い情報 1件</span></td></tr></table>
+  <div class="cond" style="margin-top:8px">調査条件を記録: モデル名・版 ／ Web検索の有無 ／ 地域・言語 ／ 実行日時。<br>API経由の回答は、一般利用者向けの ChatGPT・Gemini の画面上の回答と一致するとは限りません。</div></div>
+ </div>
+</div>
+<script src="shell.js"></script>
+<script>
+donut(document.getElementById('d1'),{value:18,color:'#0ea5e9',size:84});
+donut(document.getElementById('d2'),{value:36,color:'#2563eb',size:84});
+donut(document.getElementById('d3'),{value:28,color:'#7c3aed',size:84});
+lineChart(document.getElementById('tr'),{labels:['6月','7月','8月','9月','10月','11月'],w:500,h:300,max:50,unit:'%',series:[
+ {data:[8,10,14,17,20,36],color:'#2563eb'},{data:[6,9,12,16,20,28],color:'#7c3aed'},{data:[4,5,8,10,12,18],color:'#0ea5e9',dash:true}]});
+</script><script src="mock.js"></script></body></html>

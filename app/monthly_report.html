@@ -1,0 +1,53 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><meta name="robots" content="noindex"><link rel="stylesheet" href="app.css">
+<style>.content{padding:16px 22px;flex-direction:row;gap:16px}
+.paper{width:640px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 24px rgba(15,23,42,.08);padding:26px 30px;display:flex;flex-direction:column;gap:12px}
+.paper .hd{display:flex;justify-content:space-between;border-bottom:2px solid var(--navy);padding-bottom:8px}
+.paper h2{font-size:18px;color:var(--navy)} .paper .muted{font-size:11px}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.k div{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.k b{font-size:20px;display:block}.k span{font-size:10.5px;color:var(--ink-3)}
+.paper h4{font-size:12.5px;color:var(--navy);border-left:3px solid var(--blue);padding-left:8px}
+.paper p,.paper li{font-size:11.5px;color:var(--ink-2)} .paper li{margin-left:16px}
+.paper td,.paper th{padding:5px 6px;font-size:11px}
+.foot{font-size:9.5px;color:var(--ink-4);border-top:1px solid var(--line);padding-top:6px;margin-top:auto}
+.side3{flex:1;display:flex;flex-direction:column;gap:12px}.card{padding:12px 16px}</style><link rel="stylesheet" href="mock.css"></head>
+<body data-active="report" data-title="月次レポート" data-crumb="2026年11月度（12/3 自動作成・担当者確認済み）" data-top='<span class="btn">PDFをダウンロード</span><span class="btn pri">お客様に送信</span>'>
+<div id="content">
+ <div class="paper">
+  <div class="hd"><div><h2>Webサイト改善効果レポート</h2><span class="muted">株式会社みどり精工 様 ／ 2026年11月度</span></div><div class="muted" style="text-align:right">作成: アフロCMS<br>Webサイト改善エージェント</div></div>
+  <div class="k"><div><span>検索流入数</span><b>3,250</b><span class="up">+25.0%</span></div><div><span>問い合わせ</span><b>38件</b><span class="up">+46.2%</span></div><div><span>平均検索順位</span><b>8.2位</b><span class="up">3.5位上昇</span></div><div><span>AI紹介率</span><b>32%</b><span class="up">+12pt</span></div></div>
+  <h4>今月のまとめ</h4>
+  <p>検索流入と問い合わせがともに過去最高となりました。9月に追加したFAQと導入事例が AI Overview と生成AIの回答で引用されはじめています。一方、スマートフォンでは問い合わせ欄まで到達する方が18%にとどまっており、来月は導線の改善を優先します。</p>
+  <div id="rc"></div>
+  <h4>実施した施策と効果</h4>
+  <table><tr><th>施策</th><th>KPI</th><th class="n">前</th><th class="n">後</th><th>判定</th></tr>
+  <tr><td>title・description 改善</td><td>CTR</td><td class="n">2.1%</td><td class="n">3.5%</td><td>目標達成</td></tr>
+  <tr><td>FAQ追加</td><td>AIO引用率</td><td class="n">8%</td><td class="n">18%</td><td>目標達成</td></tr>
+  <tr><td>導入事例の追加</td><td>問い合わせ</td><td class="n">12件</td><td class="n">18件</td><td>改善傾向</td></tr></table>
+  <h4>来月のご提案（承認をお願いします）</h4>
+  <ul><li>問い合わせ導線をファーストビューと実績直下に追加</li><li>チタン加工の事例ページを新設</li><li>会社概要に構造化データを追加</li></ul>
+  <div class="foot">数値の出典: Google Search Console・Google Analytics 4・順位調査API・定点観測（固定50問）。AI紹介率は定点観測した質問群における割合であり、全利用者への表示率ではありません。改善効果は保証するものではありません。</div>
+ </div>
+ <div class="side3">
+  <div class="card"><h3>作成の流れ</h3><table>
+  <tr><td>12/1 02:00</td><td>11月分のデータを確定・集計</td><td><span class="tag t-green">完了</span></td></tr>
+  <tr><td>12/1 03:10</td><td>AIによる分析・文章作成</td><td><span class="tag t-green">完了</span></td></tr>
+  <tr><td>12/1 03:12</td><td>品質検査（数値照合・禁止表現）</td><td><span class="tag t-green">合格</span></td></tr>
+  <tr><td>12/3 10:24</td><td>担当者の確認・修正</td><td><span class="tag t-green">確認済み</span></td></tr>
+  <tr><td>—</td><td>お客様への送信</td><td><span class="tag t-amber">未送信</span></td></tr></table></div>
+  <div class="card"><h3>データの取得状況</h3><table>
+  <tr><td>Search Console</td><td>30/30日</td><td><span class="tag t-green">正常</span></td></tr>
+  <tr><td>GA4</td><td>30/30日</td><td><span class="tag t-green">正常</span></td></tr>
+  <tr><td>順位調査</td><td>4/4週</td><td><span class="tag t-green">正常</span></td></tr>
+  <tr><td>AI検索の定点観測</td><td>3/4週</td><td><span class="tag t-amber">1回欠測</span> <span class="muted" style="font-size:11px">API障害・再実行失敗。3週分で集計</span></td></tr>
+  <tr><td>行動計測</td><td>30/30日</td><td><span class="tag t-green">正常</span></td></tr></table></div>
+  <div class="card"><h3>今月の処理費用（原価）</h3><table>
+  <tr><td>AI分析・文章作成</td><td class="n">198円</td></tr><tr><td>AI検索の定点観測（2モデル・400回答）</td><td class="n">935円</td></tr><tr><td>順位・AI Overview 調査</td><td class="n">24円</td></tr><tr><td>行動計測・ジョブ・保存</td><td class="n">51円</td></tr>
+  <tr><td><b>合計（月間上限 2,500円）</b></td><td class="n"><b>1,208円</b></td></tr>
+  <tr><td colspan="2" class="muted" style="font-size:11px">スタンダードプランの試算値（予備費を除く）。上限を超える処理は自動で停止します。</td></tr></table></div>
+ </div>
+</div>
+<script src="shell.js"></script>
+<script>
+lineChart(document.getElementById('rc'),{labels:['6月','7月','8月','9月','10月','11月'],w:580,h:120,max:3500,series:[{data:[1200,1450,1800,2200,2600,3250],color:'#2563eb',area:true}]});
+</script><script src="mock.js"></script></body></html>

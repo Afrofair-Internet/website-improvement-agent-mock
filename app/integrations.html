@@ -1,0 +1,30 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=1440"><meta name="robots" content="noindex"><link rel="stylesheet" href="app.css">
+<style>.content{gap:12px;padding:16px 22px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ig{display:flex;flex-direction:column;gap:8px;padding:14px 16px}
+.ig .hd{display:flex;align-items:center;gap:10px}
+.ig .ic{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:13px}
+.ig b{font-size:13.5px}.ig p{font-size:11.5px;color:var(--ink-3)}
+.ig .ft{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:11px;color:var(--ink-3)}
+.ig .ft .btn{margin-left:auto;padding:5px 12px;font-size:11.5px}
+.sec{font-size:11px;color:var(--ink-3);background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;line-height:1.8}</style><link rel="stylesheet" href="mock.css"></head>
+<body data-active="integrations" data-title="外部サービス連携" data-crumb="認証情報は AWS Secrets Manager に暗号化して保管（画面には表示しません）">
+<div id="content">
+ <div class="cards">
+  <div class="card ig"><div class="hd"><div class="ic" style="background:#2563eb">SC</div><div><b>Google Search Console</b><div><span class="tag t-green">接続済み</span></div></div></div><p>検索キーワード別・ページ別の表示回数、クリック数、CTR、平均掲載順位を毎日取得します。</p><div class="ft">OAuth（閲覧のみ）・最終取得 12/12 02:00<span class="btn">設定</span></div></div>
+  <div class="card ig"><div class="hd"><div class="ic" style="background:#d97706">GA</div><div><b>Google Analytics 4</b><div><span class="tag t-green">接続済み</span></div></div></div><p>流入数・コンバージョン（問い合わせ完了のキーイベント）を毎日取得します。</p><div class="ft">OAuth（閲覧のみ）・キーイベント: form_submit<span class="btn">設定</span></div></div>
+  <div class="card ig"><div class="hd"><div class="ic" style="background:#0d9488">PS</div><div><b>PageSpeed Insights</b><div><span class="tag t-green">利用中</span></div></div></div><p>表示速度（実測データ: LCP・INP・CLS）と技術的な品質を週1回測定します。</p><div class="ft">当社のAPIキーで実行<span class="btn">設定</span></div></div>
+  <div class="card ig"><div class="hd"><div class="ic" style="background:#0f2a4a">HM</div><div><b>行動計測（ヒートマップ）</b><div><span class="tag t-green">計測中</span></div></div></div><p>CMSが出力するページに計測タグを自動で埋め込みます。フォームの入力内容は収集しません。</p><div class="ft">同意バナー: 有効 ・ 同意率 71%<span class="btn">設定</span></div></div>
+  <div class="card ig"><div class="hd"><div class="ic" style="background:#7c3aed">AI</div><div><b>AI検索の定点観測</b><div><span class="tag t-blue">当社で実行</span></div></div></div><p>ChatGPT系・Gemini系のAPIと検索結果調査APIで、固定質問を週1回調査します。お客様の設定は不要です。</p><div class="ft">固定50問・発掘18問<span class="btn">質問を見る</span></div></div>
+  <div class="card ig"><div class="hd"><div class="ic" style="background:#94a3b8">BP</div><div><b>Googleビジネスプロフィール</b><div><span class="tag t-gray">オプション</span></div></div></div><p>地図検索での表示回数・口コミ件数を取得します（プレミアムプラン）。</p><div class="ft">未接続<span class="btn pri">接続する</span></div></div>
+ </div>
+ <div class="card" style="padding:12px 16px"><h3>データ取得の実行状況<span class="sub">直近7日間</span></h3>
+ <table><tr><th>処理</th><th>頻度</th><th>最終実行</th><th class="n">成功</th><th class="n">再試行</th><th>状態</th><th>次回</th></tr>
+ <tr><td>Search Console 取得</td><td>毎日 02:00</td><td>12/12 02:00</td><td class="n">7/7</td><td class="n">0</td><td><span class="tag t-green">正常</span></td><td>12/13 02:00</td></tr>
+ <tr><td>GA4 取得</td><td>毎日 02:10</td><td>12/12 02:10</td><td class="n">7/7</td><td class="n">1</td><td><span class="tag t-green">正常</span></td><td>12/13 02:10</td></tr>
+ <tr><td>行動データの集計</td><td>毎日 03:00</td><td>12/12 03:00</td><td class="n">7/7</td><td class="n">0</td><td><span class="tag t-green">正常</span></td><td>12/13 03:00</td></tr>
+ <tr><td>順位・AI Overview 調査</td><td>毎週 月曜</td><td>12/8 04:00</td><td class="n">1/1</td><td class="n">0</td><td><span class="tag t-green">正常</span></td><td>12/15 04:00</td></tr>
+ <tr><td>生成AI 定点観測</td><td>毎週 月曜</td><td>12/8 05:00</td><td class="n">1/1</td><td class="n">2</td><td><span class="tag t-amber">一部再実行</span></td><td>12/15 05:00</td></tr></table></div>
+ <div class="sec"><b style="color:var(--ink-2)">データの取り扱い</b><br>・取得したデータはお客様ごとに分離して保存し、他のお客様の分析には使用しません。<br>・AIに送るのは集計済みの数値と公開ページの文章だけです。個人を特定できる情報（IPアドレス・フォーム入力値）は送信しません。<br>・連携はいつでも解除でき、解除時は取得済みデータの削除を依頼できます。</div>
+</div>
+<script src="shell.js"></script><script src="mock.js"></script></body></html>
